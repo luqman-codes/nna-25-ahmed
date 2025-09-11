@@ -1,0 +1,16 @@
+image: python:3.11
+stages: [test]
+cache: { paths: [".cache/pip"] }
+before_script:
+  - python -V
+  - pip install -r requirements.txt
+pytest:
+  stage: test
+  script:
+    - pytest -q --junitxml=reports/junit.xml
+      --cov=nn_approx --cov-report=xml:reports/coverage.xml
+      --cov-report=term-missing
+  artifacts:
+    when: always
+    paths: [reports/]
+    expire_in: 2 weeks
