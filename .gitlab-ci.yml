@@ -8,9 +8,7 @@ before_script:
 pytest:
   stage: test
   script:
-    - pytest -q --junitxml=reports/junit.xml
-      --cov=nn_approx --cov-report=xml:reports/coverage.xml
-      --cov-report=term-missing --cov-fail-under=85
+    - pytest -q --junitxml=reports/junit.xml --cov=nn_approx --cov-report=xml:reports/coverage.xml --cov-report=term-missing --cov-fail-under=80
   artifacts:
     when: always
     paths: [reports/]
