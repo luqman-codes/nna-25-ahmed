@@ -1,15 +1,34 @@
 image: python:3.11
-stages: [test]
-cache: { paths: [".cache/pip"] }
-before_script:
-  - python -V
-  - pip install -r requirements.txt
 
-pytest:
+stages:
+  - test
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+
+test:
   stage: test
+  before_script:
+    - python -V
+    - pip install -r requirements.txt
+    # agar pytest-cov requirements.txt me NAHI hai to is line ko rehne do
+    - pip install pytest-cov
+    - mkdir -p reports
   script:
-    - pytest -q --junitxml=reports/junit.xml --cov=nn_approx --cov-report=xml:reports/coverage.xml --cov-report=term-missing --cov-fail-under=80
+    - pytest -q
+      --junitxml=reports/junit.xml
+      --cov=nn_approx
+      --cov-report=xml:reports/coverage.xml
+      --cov-report=term-missing
+      --cov-fail-under=85
   artifacts:
     when: always
-    paths: [reports/]
+    paths:
+      - reports/
     expire_in: 2 weeks
+  # GitLab UI me coverage percentage dikhane ke liye:
+  coverage: '/TOTAL\s+\d+\s+\d+\s+(\d+)%/'
