@@ -24,11 +24,12 @@ build_report:
   stage: report
   needs: ["test"]
   script:
-    - pip install jupyter nbconvert
-    - jupyter nbconvert --to html docs/report.ipynb --output docs/report.html
+    - pip install jupyter nbconvert matplotlib
+    - jupyter nbconvert --to html --execute docs/report.ipynb --output report.html
   artifacts:
     when: always
     paths:
       - docs/report.html
       - reports/figures/
     expire_in: 2 weeks
+
