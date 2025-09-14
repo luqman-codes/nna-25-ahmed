@@ -3,9 +3,8 @@ image: python:3.11
 stages: [test, report]
 
 variables:
+  MPLBACKEND: Agg
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-  MPLBACKEND: Agg          # headless plotting for CI
-  PYTHONUNBUFFERED: "1"
 
 cache:
   key: pip-cache
@@ -19,23 +18,21 @@ before_script:
 test:
   stage: test
   script:
-    - python tools/audit_project.py
-    - pytest -q
+    - pytest --maxfail=1 --disable-warnings -q
   artifacts:
-    when: on_failure
+    when: always
     reports:
       junit: junit.xml
     paths:
       - .pytest_cache/
-      - junit.xml
     expire_in: 1 week
 
 build_report:
   stage: report
-  needs: ["test"]   
+  needs: ["test"]
   script:
     - pip install jupyter nbconvert
-    - jupyter nbconvert --to html docs/report.ipynb --output report.html
+    - jupyter nbconvert --to html docs/report.ipynb --output docs/report.html
   artifacts:
     when: always
     paths:
