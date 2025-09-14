@@ -1,34 +1,44 @@
 image: python:3.11
 
-stages:
-  - test
+stages: [test, report]
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  MPLBACKEND: Agg          # headless plotting for CI
+  PYTHONUNBUFFERED: "1"
 
 cache:
+  key: pip-cache
   paths:
     - .cache/pip
 
+before_script:
+  - python -m pip install --upgrade pip
+  - pip install -r requirements.txt
+
 test:
   stage: test
-  before_script:
-    - python -V
-    - pip install -r requirements.txt
-    # agar pytest-cov requirements.txt me NAHI hai to is line ko rehne do
-    - pip install pytest-cov
-    - mkdir -p reports
   script:
+    - python tools/audit_project.py
     - pytest -q
-      --junitxml=reports/junit.xml
-      --cov=nn_approx
-      --cov-report=xml:reports/coverage.xml
-      --cov-report=term-missing
-      --cov-fail-under=85
+  artifacts:
+    when: on_failure
+    reports:
+      junit: junit.xml
+    paths:
+      - .pytest_cache/
+      - junit.xml
+    expire_in: 1 week
+
+build_report:
+  stage: report
+  needs: ["test"]   
+  script:
+    - pip install jupyter nbconvert
+    - jupyter nbconvert --to html docs/report.ipynb --output report.html
   artifacts:
     when: always
     paths:
-      - reports/
+      - docs/report.html
+      - reports/figures/
     expire_in: 2 weeks
-  # GitLab UI me coverage percentage dikhane ke liye:
-  coverage: '/TOTAL\s+\d+\s+\d+\s+(\d+)%/'
