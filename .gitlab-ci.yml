@@ -19,13 +19,6 @@ test:
   stage: test
   script:
     - pytest --maxfail=1 --disable-warnings -q
-  artifacts:
-    when: always
-    reports:
-      junit: junit.xml
-    paths:
-      - .pytest_cache/
-    expire_in: 1 week
 
 build_report:
   stage: report
