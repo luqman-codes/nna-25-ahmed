@@ -7515,7 +7515,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -7525,19 +7525,19 @@ a.anchor-link {
 <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">root</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
     <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">root</span><span class="p">))</span>
 
-<span class="c1"># Show plots inline</span>
+<span class="c1"># Show plots inline in Jupyter</span>
 <span class="o">%</span><span class="k">matplotlib</span> inline
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=be2ccede-d9e2-4e8e-b5f8-f22ac6db5135">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=be2ccede-d9e2-4e8e-b5f8-f22ac6db5135">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -7549,9 +7549,24 @@ a.anchor-link {
 <span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPRegressor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mse</span>
 
+<span class="c1"># Where figures will be saved</span>
 <span class="n">FIGDIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"../reports/figures"</span><span class="p">)</span>
 <span class="n">FIGDIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Figures -&gt;"</span><span class="p">,</span> <span class="n">FIGDIR</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Figures -&gt; C:\Users\User\Documents\nn-approx-25-ahmed\reports\figures
+</pre>
 </div>
 </div>
 </div>
@@ -7565,7 +7580,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Neural-Network-Approximation-(NumPy)">Neural Network Approximation (NumPy)<a class="anchor-link" href="#Neural-Network-Approximation-(NumPy)">¶</a></h1><p><strong>Scientific Computing Practical — Part II</strong></p>
 <p><strong>Student:</strong> Muhammad Luqman Ahmed<br/>
-<strong>Repository:</strong> nn-approx-25-ahmed<br/>
+<strong>Repository:</strong> nna-25-ahmed<br/>
 <strong>Date:</strong> 15 Sep 2025</p>
 </div>
 </div>
@@ -7577,7 +7592,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Abstract">Abstract<a class="anchor-link" href="#Abstract">¶</a></h2><p>We implement a compact NumPy library for function approximation with multilayer perceptrons (MLPs). The library provides a minimal regressor (forward/backprop, SGD, optional L2), small dataset generators, and utilities for plotting and evaluation. We validate on smooth 1D and 2D targets under clean and noisy conditions. Training is stable and achieves low test MSE. The code is unit-tested and fully reproducible.</p>
+<h2 id="Abstract">Abstract<a class="anchor-link" href="#Abstract">¶</a></h2><p>I implement a compact NumPy library for function approximation with multilayer perceptrons (MLPs). The library provides a minimal regressor (forward/backprop, mini-batch SGD, optional L2), small dataset generators, and utilities for plotting and evaluation. We validate on smooth 1D and 2D targets under clean and noisy conditions. Training is stable and achieves low test MSE. The code is unit-tested and reproducible (CI exports the HTML report).</p>
 </div>
 </div>
 </div>
@@ -7612,7 +7627,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><p>This project studies neural-network function approximation on compact domains using a clear, NumPy-only implementation. The aim is a small, readable library with reliable tests and concise experiments that generate the figures used in this report.</p>
+<h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><p>This project studies neural-network function approximation on compact domains using a clear, NumPy-only implementation. Deliverables include a small, readable library (<code>nn_approx</code>), unit tests, and a set of reproducible experiments that generate the figures used in this report.</p>
 </div>
 </div>
 </div>
@@ -7623,9 +7638,17 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Background">2. Background<a class="anchor-link" href="#2.-Background">¶</a></h2><p>For layers $[d_0,\dots,d_L]$ and activation $\phi$, the network computes
-$z_\ell=W_\ell a_{\ell-1}+b_\ell$, $a_\ell=\phi(z_\ell)$ for $\ell=1,\dots,L-1$,
-and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared error (MSE) with mini-batch SGD. He initialization is used for ReLU; Xavier for tanh/sigmoid. Universal approximation results explain why shallow networks can approximate continuous functions on compact sets; in practice, proper initialization and mild L2 regularization yield stable training.</p>
+<h2 id="2.-Background">2. Background<a class="anchor-link" href="#2.-Background">¶</a></h2><p>Feed-forward networks are universal approximators on compact sets. For ReLU, modern theory gives approximation rates depending on depth/width and function smoothness. We rely on Liu–Liang (2021) and Fokina–Oseledets (2023) for context.</p>
+<p><strong>Model.</strong> An $L$-layer MLP with activation $\sigma\in\{\tanh,\mathrm{ReLU}\}$ and a linear output:
+[
+f_\theta(x)=W_L,\sigma(W_{L-1},\sigma(\cdots \sigma(W_1x+b_1)\cdots)+b_{L-1})+b_L.
+]
+We minimize mean-squared error (MSE) with optional L2 regularization:
+[
+\mathcal{L}(\theta)=\frac{1}{n}\sum_{i=1}^n |f_\theta(x_i)-y_i|^2+\lambda\sum_\ell |W_\ell|_F^2.
+]</p>
+<p><strong>Optimization.</strong> Mini-batch SGD with learning rate $\eta$ and batch size $B$. One epoch costs $O(n\cdot P)$ where $P$ is the number of parameters.</p>
+<p><strong>Tanh vs ReLU.</strong> Tanh works well for smooth targets; ReLU plus He initialization gives stable piecewise-linear fits.</p>
 </div>
 </div>
 </div>
@@ -7637,8 +7660,8 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-Methods">3. Methods<a class="anchor-link" href="#3.-Methods">¶</a></h2><p><strong>Architectures.</strong> 1D: [1,16,16,1] (clean) and [1,32,32,1] (noisy). 2D: [2,32,32,1].<br/>
-<strong>Activations.</strong> tanh / ReLU / sigmoid; linear output.<br/>
-<strong>Optimization.</strong> Mini-batch SGD; batch size 64–128; fixed learning rate per task.<br/>
+<strong>Activations.</strong> tanh / ReLU; linear output.<br/>
+<strong>Optimization.</strong> Mini-batch SGD; batch size 64–128; fixed learning rates.<br/>
 <strong>Regularization.</strong> L2 = 1e-4 on the noisy task.<br/>
 <strong>Splits.</strong> train/val/test = 70/15/15% with fixed seeds.<br/>
 <strong>Metric.</strong> Test MSE; residual histogram for error structure.</p>
@@ -7652,7 +7675,7 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-1D-Sine-(Clean)">4. 1D Sine (Clean)<a class="anchor-link" href="#4.-1D-Sine-(Clean)">¶</a></h2><p>We fit a small tanh network to a noise-free sine signal. This tests basic approximation and training stability.</p>
+<h2 id="4.-1D-Sine-(Clean)">4. 1D Sine (Clean)<a class="anchor-link" href="#4.-1D-Sine-(Clean)">¶</a></h2><p>We fit a small tanh network to a noise-free sine signal to test approximation and training stability.</p>
 </div>
 </div>
 </div>
@@ -7661,33 +7684,25 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1D Sine (clean): train, evaluate, save+show figures</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_sine</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_val_test_split</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPRegressor</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mse</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1D sine (clean): train, evaluate, save+show figures</span>
 
-<span class="n">FIGDIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"../reports/figures"</span><span class="p">);</span> <span class="n">FIGDIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="c1"># data</span>
+<span class="c1"># Data</span>
 <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_sine</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="p">(</span><span class="n">trX</span><span class="p">,</span> <span class="n">trY</span><span class="p">),</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="p">(</span><span class="n">teX</span><span class="p">,</span> <span class="n">teY</span><span class="p">)</span> <span class="o">=</span> <span class="n">train_val_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="c1"># model + training</span>
+<span class="c1"># Model + training</span>
 <span class="n">model_clean</span> <span class="o">=</span> <span class="n">MLPRegressor</span><span class="p">(</span><span class="n">layers</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">16</span><span class="p">,</span><span class="mi">16</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">model_clean</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">trX</span><span class="p">,</span> <span class="n">trY</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="c1"># test mse</span>
-<span class="n">y_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">teY</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">y_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">model_clean</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">teX</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Test MSE</span>
+<span class="n">y_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">teY</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">model_clean</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">teX</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Test MSE (clean):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mse</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)),</span> <span class="mi">6</span><span class="p">))</span>
 
-<span class="c1"># learning curve</span>
+<span class="c1"># Learning curve</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">model_clean</span><span class="o">.</span><span class="n">loss_history_</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span> <span class="n">model_clean</span><span class="o">.</span><span class="n">loss_history_</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"train loss"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Epoch"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Loss (MSE)"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Learning Curve — Sine (clean)"</span><span class="p">)</span>
@@ -7695,7 +7710,7 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
 <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">FIGDIR</span><span class="o">/</span><span class="s2">"learning_curve_clean.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
-<span class="c1"># fit curve</span>
+<span class="c1"># Fit plot</span>
 <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">xs</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"true"</span><span class="p">)</span>
@@ -7762,33 +7777,25 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1D Sine (noisy): train, evaluate, save+show figures</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_sine</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_val_test_split</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPRegressor</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mse</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1D sine (noisy): train, evaluate, save+show figures</span>
 
-<span class="n">FIGDIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"../reports/figures"</span><span class="p">);</span> <span class="n">FIGDIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="c1"># data (noisy)</span>
+<span class="c1"># Data (noisy)</span>
 <span class="n">Xn</span><span class="p">,</span> <span class="n">yn</span> <span class="o">=</span> <span class="n">make_sine</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="p">(</span><span class="n">trXn</span><span class="p">,</span> <span class="n">trYn</span><span class="p">),</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="p">(</span><span class="n">teXn</span><span class="p">,</span> <span class="n">teYn</span><span class="p">)</span> <span class="o">=</span> <span class="n">train_val_test_split</span><span class="p">(</span><span class="n">Xn</span><span class="p">,</span> <span class="n">yn</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
-<span class="c1"># model + training (wider + L2)</span>
+<span class="c1"># Model + training (wider + L2)</span>
 <span class="n">model_noisy</span> <span class="o">=</span> <span class="n">MLPRegressor</span><span class="p">(</span><span class="n">layers</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">l2</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>
 <span class="n">model_noisy</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">trXn</span><span class="p">,</span> <span class="n">trYn</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">5e-3</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="c1"># test mse</span>
-<span class="n">y_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">teYn</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">y_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">model_noisy</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">teXn</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Test MSE</span>
+<span class="n">y_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">teYn</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">model_noisy</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">teXn</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Test MSE (noisy):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mse</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)),</span> <span class="mi">6</span><span class="p">))</span>
 
-<span class="c1"># learning curve</span>
+<span class="c1"># Learning curve</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">model_noisy</span><span class="o">.</span><span class="n">loss_history_</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span> <span class="n">model_noisy</span><span class="o">.</span><span class="n">loss_history_</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"train loss"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Epoch"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Loss (MSE)"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Learning Curve — Sine (noisy)"</span><span class="p">)</span>
@@ -7796,7 +7803,7 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
 <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">FIGDIR</span><span class="o">/</span><span class="s2">"learning_curve_noisy.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
-<span class="c1"># residual histogram</span>
+<span class="c1"># Residual histogram</span>
 <span class="n">res</span> <span class="o">=</span> <span class="p">(</span><span class="n">teYn</span> <span class="o">-</span> <span class="n">model_noisy</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">teXn</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
@@ -7805,7 +7812,7 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
 <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">FIGDIR</span><span class="o">/</span><span class="s2">"residual_hist.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
-<span class="c1"># fit curve</span>
+<span class="c1"># Fit plot</span>
 <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">teXn</span><span class="p">,</span> <span class="n">teYn</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"test noisy"</span><span class="p">)</span>
@@ -7879,19 +7886,13 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 2D surface: robust data creation, training, and heatmap</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="o">,</span><span class="w"> </span><span class="nn">inspect</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_val_test_split</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPRegressor</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 
-<span class="n">FIGDIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"../reports/figures"</span><span class="p">);</span> <span class="n">FIGDIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="c1"># try packaged generator; otherwise synthesize a smooth surface</span>
+<span class="c1"># packaged generator; otherwise synthesize a smooth surface</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">nn_approx.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_surface2d</span> <span class="k">as</span> <span class="n">_make_surface2d</span>
     <span class="n">params</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">_make_surface2d</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
@@ -7911,17 +7912,17 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
     <span class="n">X2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
     <span class="n">y2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">X2</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">X2</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">])</span>
 
-<span class="c1"># split + model</span>
+<span class="c1"># Split + model</span>
 <span class="p">(</span><span class="n">trX2</span><span class="p">,</span> <span class="n">trY2</span><span class="p">),</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="p">(</span><span class="n">teX2</span><span class="p">,</span> <span class="n">teY2</span><span class="p">)</span> <span class="o">=</span> <span class="n">train_val_test_split</span><span class="p">(</span><span class="n">X2</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">model_2d</span> <span class="o">=</span> <span class="n">MLPRegressor</span><span class="p">(</span><span class="n">layers</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">model_2d</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">trX2</span><span class="p">,</span> <span class="n">trY2</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="c1"># test mse</span>
-<span class="n">y_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">teY2</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">y_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">model_2d</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">teX2</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Test MSE</span>
+<span class="n">y_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">teY2</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">model_2d</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">teX2</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Test MSE (2D):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mse</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)),</span> <span class="mi">6</span><span class="p">))</span>
 
-<span class="c1"># grid prediction heatmap</span>
+<span class="c1"># Prediction heatmap</span>
 <span class="n">gx</span> <span class="o">=</span> <span class="n">gy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
 <span class="n">GX</span><span class="p">,</span> <span class="n">GY</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">gx</span><span class="p">,</span> <span class="n">gy</span><span class="p">)</span>
 <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">GX</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">GY</span><span class="o">.</span><span class="n">ravel</span><span class="p">()]</span>
@@ -7989,8 +7990,7 @@ and a linear output $f_\theta(x)=W_L a_{L-1}+b_L$. We minimize mean squared erro
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.-Complexity-&amp;-Cost">8. Complexity &amp; Cost<a class="anchor-link" href="#8.-Complexity-&amp;-Cost">¶</a></h2><p>A dense layer costs $O(d_\text{in} d_\text{out})$ for forward/backward; per epoch the runtime is $O\!\left(n \sum_\ell d_{\ell-1} d_\ell\right)$.<br/>
-All experiments run comfortably on CPU; memory is dominated by parameters and stored activations.</p>
+<h2 id="8.-Complexity-&amp;-Cost">8. Complexity &amp; Cost<a class="anchor-link" href="#8.-Complexity-&amp;-Cost">¶</a></h2><p>For a dense layer, the forward/backward cost is $O(d_\text{in} d_\text{out})$; per epoch the total is approximately $O(n \sum_\ell d_{\ell-1} d_\ell)$. The chosen models run comfortably on CPU; memory is dominated by parameters and stored activations.</p>
 </div>
 </div>
 </div>
@@ -8002,10 +8002,10 @@ All experiments run comfortably on CPU; memory is dominated by parameters and st
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="9.-Limitations-&amp;-Future-Work">9. Limitations &amp; Future Work<a class="anchor-link" href="#9.-Limitations-&amp;-Future-Work">¶</a></h2><ul>
-<li>Optimizers: add Adam/AdamW and LR schedules; early stopping.</li>
+<li>Optimizers: add Adam/AdamW and learning-rate schedules; early stopping.</li>
 <li>Robustness: MAE/Huber losses for outliers or heavy noise.</li>
 <li>Testing: gradient checks (finite differences) and more edge cases.</li>
-<li>Baselines: compare with scikit-learn’s MLP and a greedy growth method on the same datasets.</li>
+<li>Baselines: scikit-learn MLP and a greedy growth method on the same datasets.</li>
 </ul>
 </div>
 </div>
@@ -8028,8 +8028,9 @@ All experiments run comfortably on CPU; memory is dominated by parameters and st
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="11.-References">11. References<a class="anchor-link" href="#11.-References">¶</a></h2><p>Liu, B.; Liang, Y. (2021). Optimal function approximation with ReLU neural networks. <em>Neurocomputing</em> 435.<br/>
-Fokina, D.; Oseledets, I. (2023). Growing axons: greedy learning of neural networks with application to function approximation. <em>RUSJNAMM</em> 38.</p>
+<h2 id="11.-References">11. References<a class="anchor-link" href="#11.-References">¶</a></h2><p>[1] Bo Liu, Yi Liang (2021). <em>Optimal function approximation with ReLU neural networks</em>. Neurocomputing 435.<br/>
+[2] Daria Fokina, Ivan Oseledets (2023). <em>Growing axons: greedy learning of neural networks with application to function approximation</em>. RJSNAMM 38.<br/>
+[3] Axon implementation (reference): <a href="https://github.com/dashafok/axon-approximation">https://github.com/dashafok/axon-approximation</a></p>
 </div>
 </div>
 </div>
@@ -8040,7 +8041,12 @@ Fokina, D.; Oseledets, I. (2023). Growing axons: greedy learning of neural netwo
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="13.-AI-Tools-Disclosure">13. AI Tools Disclosure<a class="anchor-link" href="#13.-AI-Tools-Disclosure">¶</a></h2><p>I used ChatGPT (GPT-5 Thinking) for structuring the report text and spotting small code issues (e.g., adding <code>sigmoid</code>, import path cell). All experiments and results were executed and verified locally by me.</p>
+<h2 id="12.-Reproducibility">12. Reproducibility<a class="anchor-link" href="#12.-Reproducibility">¶</a></h2><ul>
+<li>Fixed seeds are used for data generation and initialization.</li>
+<li>Figures are generated by the code cells and saved to <code>reports/figures</code>.</li>
+<li>Tests run with <code>pytest -q</code>; CI exports <code>docs/report.html</code>.</li>
+</ul>
+<h2 id="AI-Tools-Disclosure">AI Tools Disclosure<a class="anchor-link" href="#AI-Tools-Disclosure">¶</a></h2><p>LLM assistance was used to draft/polish prose (README/report wording) and plan structure. All library code, tests, experiments, and figures were implemented and verified by the author; results were reproduced locally and in CI.</p>
 </div>
 </div>
 </div>
@@ -8057,6 +8063,40 @@ Fokina, D.; Oseledets, I. (2023). Growing axons: greedy learning of neural netwo
 <li>Run tests with <code>pytest -q</code>.</li>
 <li>Export the report via <strong>File → Download as → HTML (.html)</strong> to produce <code>docs/report.html</code>.</li>
 </ul>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ddcb5aa2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">platform</span><span class="o">,</span><span class="w"> </span><span class="nn">numpy</span><span class="o">,</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Python:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Platform:"</span><span class="p">,</span> <span class="n">platform</span><span class="o">.</span><span class="n">platform</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NumPy:"</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Matplotlib:"</span><span class="p">,</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Python: 3.11.9
+Platform: Windows-10-10.0.19045-SP0
+NumPy: 2.3.3
+Matplotlib: 3.10.6
+</pre>
+</div>
 </div>
 </div>
 </div>
