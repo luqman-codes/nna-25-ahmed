@@ -1,19 +1,12 @@
 """
 nn_approx package
-
-Utilities for function approximation: datasets, metrics,
-a NumPy MLP, and plotting helpers.
+Utilities for function approximation: datasets, metrics, a NumPy MLP, and plotting helpers.
 """
+
+__all__ = ["data", "metrics", "models", "plots"]  # 'plotting' stays as a legacy import
 
 __version__ = "0.1.0"
 
-# Public submodules (importable as `nn_approx.data`, etc.)
-__all__ = ["data", "metrics", "models", "plots", "utils"]
-
-# Convenience re-exports (so users can import from the top-level if they wish)
-from .models import MLPRegressor
-from .metrics import mse
-from .utils import train_val_test_split
-
-# (Optional) dataset helpers; keep if you want top-level access
-# from .data import make_sine, make_surface2d
+# Convenience re-exports (handy in notebooks)
+from .models import MLPRegressor  # noqa: F401
+from .data import make_sine  # noqa: F401
